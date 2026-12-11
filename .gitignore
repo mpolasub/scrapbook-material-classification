@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# data and large generated files stay out of git (see README for how to rebuild)
+data/raw/
+data/candidates/*/
+checkpoints/
+outputs/assets/
+*.pt
+*.pth
+app_data/
+data/crops/*/
+
+# not part of the submitted repository
+notebooks/
+outputs/
+data/crops/
+presentation/
+*.mov
+*.mp4
