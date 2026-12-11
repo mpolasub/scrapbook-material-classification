@@ -1,0 +1,15 @@
+torch>=2.5.1
+torchvision>=0.20.1
+numpy
+pillow
+pandas
+scikit-learn
+matplotlib
+imagehash
+requests
+tqdm
+jupyter
+# web app (optional)
+fastapi
+uvicorn
+python-multipart
