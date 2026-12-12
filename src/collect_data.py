@@ -6,8 +6,8 @@ are NOT the dataset: they must be reviewed by hand, and the keepers moved into
 data/raw/<class>/ (see README, "Dataset").
 
 Usage:
-    python src/collect_data.py --classes notebook sticker --redownload   # exact set used in the report
-    python src/collect_data.py --classes notebook sticker --per-class 220  # search for new candidates
+    python src/collect_data.py --classes notebook sticker photo --redownload   # exact set used in the report
+    python src/collect_data.py --classes notebook sticker photo --per-class 220  # search for new candidates
 """
 import argparse
 import csv
@@ -42,6 +42,15 @@ QUERIES = {
                     'incategory:"Wikipedia stickers"', 'incategory:"Wikimedia stickers"',
                     'incategory:"Sticker art"', 'incategory:"Laptop stickers"'],
         "openverse": ["sticker", "vinyl sticker", "die cut sticker"],
+    },
+    "photo": {
+        "commons": ['deepcategory:"Polaroid photographs"', 'deepcategory:"Instant photographs"',
+                    'deepcategory:"Instax"', "polaroid photo print", "instant photo instax",
+                    "printed photograph snapshot", "photo print hand holding",
+                    'incategory:"Cabinet cards"', 'incategory:"Cartes de visite"', 'incategory:"Tintypes"',
+                    'incategory:"Photographs of photographs"', 'incategory:"Old photographs"',
+                    'incategory:"Polaroid"', 'incategory:"Snapshots"'],
+        "openverse": ["polaroid photo", "instax photo", "printed photograph"],
     },
     "ticket": {
         "commons": ['deepcategory:"Tickets"', "ticket stub", "concert ticket"],
@@ -189,7 +198,7 @@ def redownload(cls, out_dir):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--classes", nargs="+", default=["notebook", "sticker"], choices=list(QUERIES))
+    ap.add_argument("--classes", nargs="+", default=["notebook", "sticker", "photo"], choices=list(QUERIES))
     ap.add_argument("--per-class", type=int, default=220)
     ap.add_argument("--out", default="data/candidates")
     ap.add_argument("--commons-queries", nargs="+", default=None,
