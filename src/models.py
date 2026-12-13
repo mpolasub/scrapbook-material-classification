@@ -16,9 +16,10 @@ def conv_block(c_in, c_out):
 
 
 class ScrapbookCNN(nn.Module):
-    """channels=(32, 64, 128) is the baseline.
+    """channels=(32, 64, 128) is the baseline; (32, 64, 128, 256) is the deeper variant.
 
-    Input 3x128x128. Each block halves H and W, so three blocks give 128x16x16. Global average pooling collapses that to one vector per image,
+    Input 3x128x128. Each block halves H and W, so three blocks give 128x16x16 and
+    four give 256x8x8. Global average pooling collapses that to one vector per image,
     which keeps the classifier head tiny (important with only a few hundred images).
     """
 
@@ -36,12 +37,12 @@ class ScrapbookCNN(nn.Module):
 
 
 def build_model(name):
-    """Every experiment uses the 3-block network."""
-    return ScrapbookCNN(channels=(32, 64, 128))
+    """Every experiment uses the 3-block network except "deeper" (4 blocks)."""
+    return ScrapbookCNN(channels=(32, 64, 128, 256) if name == "deeper" else (32, 64, 128))
 
 
 if __name__ == "__main__":
-    for n in ("baseline",):
+    for n in ("baseline", "deeper"):
         m = build_model(n)
         out = m(torch.randn(2, 3, 128, 128))
         print(n, tuple(out.shape), f"{sum(p.numel() for p in m.parameters()):,} params")
