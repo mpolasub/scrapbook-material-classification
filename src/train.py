@@ -2,6 +2,9 @@
 
     python src/train.py --exp baseline   # Exp 1: 3-block CNN, no augmentation
     python src/train.py --exp augment    # Exp 2: same CNN + train-time augmentation
+    python src/train.py --exp deeper     # Exp 3: 4-block CNN + same augmentation
+    python src/train.py --exp sam_crop          # Exp 4: Exp 1 trained on SAM 2 crops
+    python src/train.py --exp sam_crop_augment  # Exp 5: Exp 2 trained on SAM 2 crops
     python src/train.py --exp aug_rrc           # ablation: one augmentation at a time
                                                 # (aug_rrc, aug_flip, aug_rot, aug_color)
 

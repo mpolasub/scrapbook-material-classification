@@ -22,7 +22,7 @@ _FLIP, _ROT = T.RandomHorizontalFlip(), T.RandomRotation(15)
 _COLOR = T.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.2)
 _TAIL = [T.ToTensor(), T.Normalize(MEAN, STD)]
 
-train_aug_tf = T.Compose([_RRC, _FLIP, _ROT, _COLOR, *_TAIL])   # experiment 2
+train_aug_tf = T.Compose([_RRC, _FLIP, _ROT, _COLOR, *_TAIL])   # experiments 2, 3 and 5
 single_aug_tf = {
     "aug_rrc": T.Compose([_RRC, *_TAIL]),
     "aug_flip": T.Compose([_RESIZE, _FLIP, *_TAIL]),
@@ -34,6 +34,9 @@ single_aug_tf = {
 EXPERIMENTS = {
     "baseline": (eval_tf, "raw"),
     "augment": (train_aug_tf, "raw"),
+    "deeper": (train_aug_tf, "raw"),
+    "sam_crop": (eval_tf, "crops"),
+    "sam_crop_augment": (train_aug_tf, "crops"),
     **{k: (v, "raw") for k, v in single_aug_tf.items()},
 }
 
