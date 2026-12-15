@@ -9,6 +9,10 @@ imagehash
 requests
 tqdm
 jupyter
+# Stage 2 (foreground extraction). Installs SAM 2 from Meta; weights download on first use.
+sam2
+huggingface_hub
+
 # web app (optional)
 fastapi
 uvicorn
