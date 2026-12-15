@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapbook – Notebook</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<main style="max-width:1300px">
+  <div class="nb">
+    <aside>
+      <h2>Pages</h2>
+      <div id="pages" class="pagelist"></div>
+      <button id="newPage" class="small">+ New page</button>
+    </aside>
+    <section>
+      <div class="toolbar">
+        <input id="title" type="text" maxlength="80" aria-label="Page title">
+        <span id="status"></span>
+        <button id="addNote" class="small primary">Add note</button>
+        <button id="export" class="small">Export PNG</button>
+        <button id="delPage" class="small danger">Delete page</button>
+      </div>
+      <div class="toolbar" id="selTools" hidden>
+        <span class="muted">Selected:</span>
+        <span id="textTools">
+          <select id="font" aria-label="Font">
+            <option value="Bradley Hand, Segoe Print, cursive">Handwriting</option>
+            <option value="Georgia, serif">Serif</option>
+            <option value="system-ui, sans-serif">Sans</option>
+            <option value="Courier New, monospace">Typewriter</option>
+          </select>
+          <select id="size" aria-label="Text size"><option>18</option><option>24</option><option>32</option><option>44</option><option>60</option></select>
+          <input id="color" type="color" aria-label="Text colour" value="#2b2620">
+          <button id="editText" class="small">Edit text</button>
+        </span>
+        <span class="sep"></span>
+        <button id="front" class="small">Bring forward</button>
+        <button id="back" class="small">Send back</button>
+        <button id="remove" class="small danger">Remove</button>
+      </div>
+      <div id="stageWrap"><div id="stage"></div></div>
+      <p class="muted">Drag to move. Use the handles to resize and rotate. Double-click a note to edit it.</p>
+    </section>
+    <aside class="drawer">
+      <h2>Your items</h2>
+      <select id="drawerFilter" aria-label="Filter items"></select>
+      <div id="drawer"></div>
+    </aside>
+  </div>
+</main>
+<script src="/static/vendor/konva.min.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/notebook.js"></script>
+</body>
+</html>

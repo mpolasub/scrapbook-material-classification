@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapbook – Collection</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<main>
+  <h1>Your collection</h1>
+  <p class="sub">Everything you have captured. Tap an item to rename it, fix its category or add it to a notebook page.</p>
+  <div id="tabs" class="chips"></div>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden>Nothing here yet. <a href="/">Capture your first item</a>.</div>
+</main>
+<dialog id="detail">
+  <div class="big checker"><img id="dImg" alt=""></div>
+  <div class="fields" style="margin-top:0">
+    <div><label for="dName">Name</label><input id="dName" type="text" maxlength="80" style="width:100%"></div>
+    <div><label for="dCat">Category</label><select id="dCat"></select> <span id="dGuess" class="muted"></span></div>
+    <div class="muted" id="dDate"></div>
+    <div class="actions">
+      <button id="dAdd" class="primary">Add to notebook</button>
+      <button id="dSave">Save changes</button>
+      <a id="dOrig" class="btn" target="_blank" rel="noopener">Original photo</a>
+      <button id="dDelete" class="danger">Delete</button>
+      <button id="dClose" style="margin-left:auto">Close</button>
+    </div>
+  </div>
+</dialog>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/collection.js"></script>
+</body>
+</html>

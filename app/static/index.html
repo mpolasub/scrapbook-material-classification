@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapbook – Capture</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<main>
+  <h1>Capture an item</h1>
+  <p class="sub">Photograph one notebook, sticky note, sticker, photo or ticket. It is cut out and added to your collection.</p>
+
+  <section id="pick" class="card drop">
+    <div><strong>Take or choose a photo</strong><div class="muted">One item, roughly in the middle of the frame</div></div>
+    <div class="actions">
+      <label class="btn primary">Take photo<input id="camera" type="file" accept="image/*" capture="environment" hidden></label>
+      <label class="btn">Choose file<input id="file" type="file" accept="image/*" hidden></label>
+    </div>
+    <div id="pickBusy" hidden><div class="spinner"></div></div>
+    <div id="pickError" class="muted" style="color:#a3301c"></div>
+  </section>
+
+  <section id="review" class="card" hidden>
+    <div class="review">
+      <figure>
+        <figcaption>Your photo. Wrong cut-out? Tap the item to cut again.</figcaption>
+        <div class="frame"><img id="overlay" alt="Photo with the detected item outlined"><div id="recutBusy" class="busy" hidden><div class="spinner"></div></div></div>
+      </figure>
+      <figure>
+        <figcaption>Cut-out</figcaption>
+        <div class="frame checker"><img id="asset" alt="Cut-out item on a transparent background"></div>
+      </figure>
+    </div>
+    <div class="fields">
+      <div><label>Category <span id="guess"></span></label><div id="chips" class="chips"></div></div>
+      <div><label for="name">Name (optional)</label><input id="name" type="text" maxlength="80" placeholder="e.g. Concert ticket, May" style="width:100%"></div>
+      <div class="actions"><button id="save" class="primary">Save to collection</button><button id="discard">Discard</button></div>
+    </div>
+  </section>
+</main>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/capture.js"></script>
+</body>
+</html>
